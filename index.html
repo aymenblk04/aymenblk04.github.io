@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aymen Belkebir Mekki, machine learning and statistics</title>
+<meta name="description" content="Projects in machine learning, deep learning and statistics by Aymen Belkebir Mekki, final-year student at ENSAI.">
+<meta name="theme-color" content="#04050c">
+<meta property="og:title" content="Aymen Belkebir Mekki">
+<meta property="og:description" content="Projects in machine learning, deep learning and statistics.">
+<meta property="og:image" content="https://aymenblk04.github.io/preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2304050c'/%3E%3Cg fill='%2386b6ff'%3E%3Ccircle cx='8' cy='23' r='2'/%3E%3Ccircle cx='13' cy='18' r='2'/%3E%3Ccircle cx='24' cy='8' r='2'/%3E%3C/g%3E%3Cg fill='%23ff9d5c'%3E%3Ccircle cx='18' cy='14' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.lang = (new URLSearchParams(location.search).get("lang") || localStorage.lang || navigator.language).startsWith("fr") ? "fr" : "en"</script>
+</head>
+<body>
+<canvas id="cloud" aria-hidden="true"></canvas><div id="labels" aria-hidden="true"></div>
+<header>
+  <a class="me" href="#top">Aymen Belkebir Mekki</a>
+  <nav><a href="#projects"><span lang="en">Projects</span><span lang="fr">Projets</span></a><a href="#about"><span lang="en">About</span><span lang="fr">Parcours</span></a><a href="#contact"><span lang="en">Contact</span><span lang="fr">Contact</span></a><button type="button" id="lang"><span lang="en">Français</span><span lang="fr">English</span></button></nav>
+</header>
+<main id="top">
+<section class="act hero" data-shape="noise">
+  <div class="pin"><div class="text">
+    <h1>Aymen Belkebir Mekki</h1>
+    <p><span lang="en">I work on machine learning and deep learning, from the mathematics behind the models to building and testing them.</span><span lang="fr">Je travaille sur le machine learning et le deep learning, des mathématiques derrière les modèles à leur construction et leurs tests.</span></p>
+    <p><span lang="en">Final-year student at ENSAI. I am looking for an internship.</span><span lang="fr">Étudiant en dernière année à l’ENSAI. Je cherche un stage.</span></p>
+    <p class="links"><a class="main" href="#projects"><span lang="en">See the projects</span><span lang="fr">Voir les projets</span></a><a href="#contact"><span lang="en">Contact me</span><span lang="fr">Me contacter</span></a></p>
+  </div><p class="caption"><span lang="en">9,000 points without order. Scroll: they become the data of each project.</span><span lang="fr">9 000 points sans ordre. Faites défiler : ils deviennent les données de chaque projet.</span></p></div>
+</section>
+<section class="act" data-shape="epichron" id="projects">
+  <div class="pin">
+    <div class="text">
+      <p class="name">EpiChron</p>
+      <h2><span lang="en">How old does your blood look?</span><span lang="fr">Quel âge fait votre sang ?</span></h2>
+      <p><span lang="en">Some chemical marks on DNA change with age. A model reads 249 of them in a blood sample and predicts the age of the person. It runs in the browser, on a 3D genome.</span><span lang="fr">Certaines marques chimiques de l’ADN changent avec l’âge. Un modèle en lit 249 dans une prise de sang et prédit l’âge de la personne. Il tourne dans le navigateur, sur un génome en 3D.</span></p>
+      <p class="fact"><strong><span lang="en">3.0 years</span><span lang="fr">3,0 ans</span></strong> <span lang="en">mean error on 729 people from a study never used in training</span><span lang="fr">d’erreur moyenne sur 729 personnes d’une étude jamais vue à l’entraînement</span>.</p>
+      <p class="links"><a class="main" href="https://epichron.vercel.app"><span lang="en">Open the site</span><span lang="fr">Ouvrir le site</span></a><a href="https://github.com/akhdjoudi/epichron"><span lang="en">Code</span><span lang="fr">Code</span></a></p>
+      <p class="tech">scikit-learn, SHAP, Next.js.<span lang="en"> With <a href="https://github.com/akhdjoudi">akhdjoudi</a>.</span><span lang="fr"> Avec <a href="https://github.com/akhdjoudi">akhdjoudi</a>.</span></p>
+    </div>
+    <p class="caption"><span lang="en">Each point is a person. Blue: the other study. Orange: 130 people kept out of training. On the white line, the prediction is exact.</span><span lang="fr">Chaque point est une personne. Bleu : l’autre étude. Orange : 130 personnes gardées hors de l’entraînement. Sur la ligne blanche, la prédiction est exacte.</span></p>
+  </div>
+</section>
+<section class="act" data-shape="sgd">
+  <div class="pin">
+    <div class="text">
+      <p class="name">Averaged SGD</p>
+      <h2><span lang="en">Can a noisy path find the minimum?</span><span lang="fr">Un chemin bruité <span style='white-space:nowrap'>peut-il</span> trouver le minimum ?</span></h2>
+      <p><span lang="en">Gradient descent that reads each observation once never settles. The average of its path does. I wrote a complete proof of this theorem of Francis Bach, and tested where it helps and where it does not.</span><span lang="fr">Une descente de gradient qui lit chaque observation une seule fois ne se pose jamais. La moyenne de son chemin, si. J’ai rédigé une preuve complète de ce théorème de Francis Bach, et testé quand il aide et quand il n’aide pas.</span></p>
+      <p class="fact"><strong><span lang="en">22 times</span><span lang="fr">22 fois</span></strong> <span lang="en">less error than the last point after 300,000 observations, with a step 10 times that of the theorem</span><span lang="fr">moins d’erreur que le dernier point après 300 000 observations, avec un pas 10 fois celui du théorème</span>.</p>
+      <p class="links"><a class="main" href="https://aymenblk04.github.io/averaged-sgd/"><span lang="en">Open the demo</span><span lang="fr">Ouvrir la démo</span></a><a href="https://github.com/aymenblk04/averaged-sgd/blob/main/theory/analysis.pdf"><span lang="en">Read the proof</span><span lang="fr">Lire la preuve</span></a><a href="https://github.com/aymenblk04/averaged-sgd"><span lang="en">Code</span><span lang="fr">Code</span></a></p>
+      <p class="tech">Python, JavaScript, optimisation.</p>
+    </div>
+    <p class="caption"><span lang="en">300 runs in the same valley. Orange: where each one is. Blue: the average of its path.</span><span lang="fr">300 descentes dans la même vallée. Orange : leur position. Bleu : la moyenne de leur chemin.</span></p>
+  </div>
+</section>
+<section class="act" data-shape="reservoir">
+  <div class="pin">
+    <div class="text">
+      <p class="name"><span lang="en">Reservoir</span><span lang="fr">Réservoir</span></p>
+      <h2><span lang="en">Can a random network learn?</span><span lang="fr">Un réseau tiré au hasard peut-il apprendre ?</span></h2>
+      <p><span lang="en">The connections are drawn at random and never trained, only the output is. A theorem says that some networks of this kind can learn almost any rule that slowly forgets its past. I measured what random ones really do.</span><span lang="fr">Les connexions sont tirées au hasard et jamais entraînées, seule la sortie l’est. Un théorème dit que certains réseaux de ce type peuvent apprendre presque toute règle qui oublie peu à peu son passé. J’ai mesuré ce que font vraiment ceux tirés au hasard.</span></p>
+      <p class="fact"><strong><span lang="en">40 neurons</span><span lang="fr">40 neurones</span></strong> <span lang="en">are enough to learn the volatility of a simulated financial series. A linear network never does</span><span lang="fr">suffisent pour apprendre la volatilité d’une série financière simulée. Un réseau linéaire n’y arrive jamais</span>.</p>
+      <p class="links"><a class="main" href="https://aymenblk04.github.io/reservoir-universality/"><span lang="en">Open the demo</span><span lang="fr">Ouvrir la démo</span></a><a href="https://github.com/aymenblk04/reservoir-universality/blob/main/report/report.pdf"><span lang="en">Read the report</span><span lang="fr">Lire le rapport</span></a><a href="https://github.com/aymenblk04/reservoir-universality"><span lang="en">Code</span><span lang="fr">Code</span></a></p>
+      <p class="tech">Python, three.js.</p>
+    </div>
+    <p class="caption"><span lang="en">160 neurons and their strongest connections. Their place has no meaning.</span><span lang="fr">160 neurones et leurs connexions les plus fortes. Leur place n’a pas de sens particulier.</span></p>
+  </div>
+</section>
+<section class="act" data-shape="chess">
+  <div class="pin">
+    <div class="text">
+      <p class="name">Chess Style Cloning</p>
+      <h2><span lang="en">What would Tal play here?</span><span lang="fr">Que jouerait Tal ici ?</span></h2>
+      <p><span lang="en">A neural network trained on real games imitates six grandmasters. Same position, different player, different move. The player’s name alone adds 0.6 points of accuracy: a real effect, but a small one.</span><span lang="fr">Un réseau de neurones entraîné sur de vraies parties imite six grands maîtres. Même position, autre joueur, autre coup. Le nom du joueur seul ajoute 0,6 point de précision : un effet réel, mais petit.</span></p>
+      <p class="fact"><strong><span lang="en">39.3%</span><span lang="fr">39,3 %</span></strong> <span lang="en">of their real moves found at the first guess after the opening, against 37.4% before learning from them</span><span lang="fr">de leurs vrais coups trouvés du premier coup après l’ouverture, contre 37,4 % avant d’apprendre d’eux</span>.</p>
+      <p class="links"><a class="main" href="https://github.com/akhdjoudi/behavior-cloning#d%C3%A9mo"><span lang="en">See the demo</span><span lang="fr">Voir la démo</span></a><a href="https://github.com/akhdjoudi/behavior-cloning"><span lang="en">Code</span><span lang="fr">Code</span></a></p>
+      <p class="tech">PyTorch, FastAPI, React.<span lang="en"> With <a href="https://github.com/akhdjoudi">akhdjoudi</a>.</span><span lang="fr"> Avec <a href="https://github.com/akhdjoudi">akhdjoudi</a>.</span></p>
+    </div>
+    <p class="caption"><span lang="en">Black to move. Orange: the knight move preferred as Tal. Blue: as Petrosian. This position was chosen because they differ a lot.</span><span lang="fr">Aux Noirs de jouer. Orange : le coup de cavalier préféré en Tal. Bleu : en Petrosian. Position choisie parce qu’ils y diffèrent beaucoup.</span></p>
+  </div>
+</section>
+<section class="act" data-shape="extremes">
+  <div class="pin">
+    <div class="text">
+      <p class="name"><span lang="en">Extreme events</span><span lang="fr">Événements extrêmes</span></p>
+      <h2><span lang="en">How big can the worst be, if some data are wrong?</span><span lang="fr">Jusqu’où va le pire, si des données sont fausses ?</span></h2>
+      <p><span lang="en">Floods, fires, crashes: rare events are estimated from few data, and one error can ruin the estimate. During my research internship at the Université de Poitiers, I studied estimators built on the median.</span><span lang="fr">Crues, incendies, krachs : on estime les événements rares avec peu de données, et une erreur peut tout fausser. Pendant mon stage de recherche à l’Université de Poitiers, j’ai étudié des estimateurs fondés sur la médiane.</span></p>
+      <p class="fact"><strong><span lang="en">0.20</span><span lang="fr">0,20</span></strong> <span lang="en">largest bias with 5% of wrong data, against 1.17 for maximum likelihood. On clean data, maximum likelihood stays better</span><span lang="fr">de biais au plus avec 5 % de données fausses, contre 1,17 pour le maximum de vraisemblance. Sur des données propres, ce dernier reste meilleur</span>.</p>
+      <p class="links"><a class="main" href="https://github.com/aymenblk04/robust-gpd-estimation"><span lang="en">Code</span><span lang="fr">Code</span></a></p>
+      <p class="tech"><span lang="en">Python, robust statistics</span><span lang="fr">Python, statistique robuste</span>.</p>
+    </div>
+    <p class="caption"><span lang="en">500 simulated values, 25 of them wrong, on the right. Height: the share of larger values. Blue: the fit by the median. Orange: by maximum likelihood.</span><span lang="fr">500 valeurs simulées, dont 25 fausses, à droite. Hauteur : la part des valeurs plus grandes. Bleu : ajustement par la médiane. Orange : par maximum de vraisemblance.</span></p>
+  </div>
+</section>
+
+<section class="plain" id="more" data-shape="noise">
+  <h2><span lang="en">Smaller studies</span><span lang="fr">Plus petites études</span></h2>
+  <ul class="more">
+    <li><h3><span lang="en">Teaching a language model to reason</span><span lang="fr">Apprendre à raisonner à un modèle de langue</span></h3><p><span lang="en">Reinforcement learning on school maths problems. The model first learned to cheat the reward instead of solving the problems. I explain why, and what the correction changed.</span><span lang="fr">Apprentissage par renforcement sur des problèmes de maths. Le modèle a d’abord appris à tricher avec la récompense au lieu de résoudre les problèmes. J’explique pourquoi, et ce que la correction a changé.</span></p><p class="links"><a href="https://github.com/aymenblk04/grpo-gsm8k"><span lang="en">Code and results</span><span lang="fr">Code et résultats</span></a></p></li>
+    <li><h3><span lang="en">Learning from preferences</span><span lang="fr">Apprendre par préférences</span></h3><p><span lang="en">The same maths problems, with a model trained on pairs of its own right and wrong answers. At this small scale it does not beat the starting model.</span><span lang="fr">Les mêmes problèmes, avec un modèle entraîné sur des paires de ses propres réponses, justes et fausses. À cette petite échelle, il ne bat pas le modèle de départ.</span></p><p class="links"><a href="https://github.com/aymenblk04/sft-dpo-math"><span lang="en">Code and results</span><span lang="fr">Code et résultats</span></a></p></li>
+    <li><h3><span lang="en">A code agent in a sandbox</span><span lang="fr">Un agent de code dans un bac à sable</span></h3><p><span lang="en">An agent that writes and runs code in an isolated environment, with 21 tasks to test it. The results with real models are still to come.</span><span lang="fr">Un agent qui écrit et exécute du code dans un environnement isolé, avec 21 tâches pour le tester. Les résultats avec de vrais modèles restent à venir.</span></p><p class="links"><a href="https://github.com/aymenblk04/code-agent-sandbox">Code</a></p></li>
+  </ul>
+</section>
+
+<section class="plain about" id="about" data-shape="noise">
+  <h2><span lang="en">About</span><span lang="fr">Parcours</span></h2>
+  <dl>
+    <dt><span lang="en">Studies</span><span lang="fr">Études</span></dt><dd><span lang="en">ENSAI, statistics engineering, Advanced Machine Learning track. Double degree with a Master 2 in Fundamental Mathematics, Université de Rennes.</span><span lang="fr">ENSAI, ingénieur en statistique, filière Advanced Machine Learning. Double diplôme avec un Master 2 de mathématiques fondamentales, Université de Rennes.</span></dd>
+    <dt><span lang="en">Research</span><span lang="fr">Recherche</span></dt><dd><span lang="en">Internship on robust estimation of extreme events, Université de Poitiers, 2026. Seminar on recurrent neural networks, ENSAI, ongoing.</span><span lang="fr">Stage sur l’estimation robuste des événements extrêmes, Université de Poitiers, 2026. Séminaire sur les réseaux de neurones récurrents, ENSAI, en cours.</span></dd>
+    <dt><span lang="en">Models</span><span lang="fr">Modèles</span></dt><dd><span lang="en">Machine learning, deep learning, language models, agents, model evaluation</span><span lang="fr">Machine learning, deep learning, modèles de langue, agents, évaluation de modèles</span></dd>
+    <dt><span lang="en">Mathematics</span><span lang="fr">Mathématiques</span></dt><dd><span lang="en">Probability, statistics, optimisation</span><span lang="fr">Probabilités, statistique, optimisation</span></dd>
+    <dt><span lang="en">Tools</span><span lang="fr">Outils</span></dt><dd>Python, PyTorch, Hugging Face, R, SQL, Docker, Git, Linux</dd>
+  </dl>
+</section>
+
+<section class="plain contact" id="contact" data-shape="noise">
+  <h2><span lang="en">Write to me</span><span lang="fr">Me contacter</span></h2>
+  <p><a class="mail" href="mailto:aymenbelkebirmekki04@gmail.com">aymenbelkebirmekki04@gmail.com</a></p>
+  <p class="links"><a href="https://www.linkedin.com/in/aymen-belkebir-mekki-25985b386">LinkedIn</a><a href="https://github.com/aymenblk04">GitHub</a></p>
+  <p class="tech"><span lang="en">Projects built with the help of an AI coding assistant. I ran the experiments, analysed the results and extended the projects myself.</span><span lang="fr">Projets réalisés avec l’aide d’un assistant de code IA. J’ai mené les expériences, analysé les résultats et prolongé les projets moi-même.</span></p>
+</section>
+</main>
+<script type="module" src="cloud.js"></script>
+</body>
+</html>

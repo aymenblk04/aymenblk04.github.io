@@ -1,7 +1,7 @@
 /* One cloud of points for the whole page. Each section names an arrangement (data-shape), made by build/shapes.py;
    scrolling from one section to the next moves every point from its place in one to its place in the other. */
 const $ = s => document.querySelector(s), canvas = $("#cloud"), still = matchMedia("(prefers-reduced-motion: reduce)").matches, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, u) => a + (b - a) * u;
-const VIEW = { noise: [0.2, 0.15, 1.15], epichron: [-0.3, 0.14, 1], sgd: [0.55, 0.45, 1], reservoir: [0.4, 0.85, 1], chess: [-0.42, 0.62, 0.92], extremes: [-0.22, 0.1, 1] }; // turn, tilt, scale
+const VIEW = { noise: [0.2, 0.15, 1.15], epichron: [-0.3, 0.14, 1], sgd: [0.55, 0.45, 1], reservoir: [0.4, 0.85, 1], chess: [-0.42, 0.62, 0.92], extremes: [-0.22, 0.1, 1], skin: [-0.2, 0.1, 1] }; // turn, tilt, scale
 const CAM = 6.8, COLORS = [[0.44, 0.48, 0.62, 0.8], [1, 0.62, 0.36, 1], [0.53, 0.71, 1, 1], [0.95, 0.94, 0.9, 1], [0.4, 0.45, 0.6, 0]];
 
 $("#lang").onclick = () => { const h = document.documentElement; localStorage.lang = h.lang = h.lang === "fr" ? "en" : "fr"; place(); };

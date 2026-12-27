@@ -134,6 +134,17 @@ g.add(np.c_[rng.uniform(-1.65, 1.65, 900), rng.uniform(-1.2, 1.1, 900), rng.norm
 j = np.searchsorted(-genpareto.sf(v, *[m[0]], scale=m[1]), -3e-3)
 g.done("extremes", ([X(v[j]) - 0.34, Y(3e-3) - 0.02, 0], "median", "médiane"), ([0.72, 0.42, 0], "maximum likelihood", "max. de vraisemblance"), ([X(s[-1]) - 0.02, Y(0.05) + 0.14, 0], "wrong data", "données fausses"), ([0, -1.38, 0], "size of the event, log scale", "taille de l’événement, échelle log"))
 
+# 6. skin lesions: the 2,298 photos of PAD-UFES-20, by the score of the photo and the score of the answers
+rng = np.random.default_rng(6)
+rows = list(csv.DictReader(open(REPOS / "skin-lesion-study/experiences/scores_pad.csv")))
+g, at = Cloud(), lambda v: float(v) * 2.9 - 1.45
+for group, colour, size in (("non malin", ICE, 17), ("autre cancer", EMBER, 17), ("melanome", WHITE, 34)):
+    q = np.array([[at(r["photo"]), at(r["reponses"])] for r in rows if r["groupe"] == group]); print(group, len(q))
+    g.add(np.c_[q, rng.normal(0, 0.12, len(q)) ], colour, size)
+for v in (0, .25, .5, .75, 1):
+    g.line([at(v), at(0), 0], [at(v), at(1), 0], GREY, 5, 90); g.line([at(0), at(v), 0], [at(1), at(v), 0], GREY, 5, 90)
+g.done("skin", ([0, at(0) - 0.16, 0], "photo score: more suspicious →", "score de la photo : plus suspect →"), ([at(0) + 0.42, at(1) + 0.14, 0], "score of the answers ↑", "score des réponses ↑"))
+
 rec = np.dtype([("p", "<i2", 3), ("c", "u1"), ("s", "u1")])
 with open(HERE.parent / "shapes.bin", "wb") as out:
     for _, p, c, s in shapes:
